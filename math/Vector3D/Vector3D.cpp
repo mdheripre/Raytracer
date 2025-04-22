@@ -24,12 +24,11 @@ Vector3D &Vector3D::operator+(const Vector3D &vector) const
     return new_vector;
 }
 
-Vector3D &Vector3D::operator+=(const Vector3D &vector)
+void Vector3D::operator+=(const Vector3D &vector)
 {
-    x + vector.x;
-    y + vector.y;
-    z + vector.z;
-    return *this;
+    x += vector.x;
+    y += vector.y;
+    z += vector.z;
 }
 
 Vector3D &Vector3D::operator-(const Vector3D &vector) const
@@ -38,40 +37,38 @@ Vector3D &Vector3D::operator-(const Vector3D &vector) const
     return new_vector;
 }
 
-Vector3D &Vector3D::operator-=(const Vector3D &vector)
+void Vector3D::operator-=(const Vector3D &vector)
 {
-    x - vector.x;
-    y - vector.y;
-    z - vector.z;
-    return *this;
+    x -= vector.x;
+    y -= vector.y;
+    z -= vector.z;
 }
 
-Vector3D &Vector3D::operator*(const Vector3D &vector) const
+/***Vector with double operation***/
+
+Vector3D &Vector3D::operator*(double value) const
 {
-    Vector3D new_vector(x * vector.x, y * vector.y, z * vector.z);
+    Vector3D new_vector(x * value, y * value, z *value);
     return new_vector;
 }
 
-Vector3D &Vector3D::operator*=(const Vector3D &vector)
+void Vector3D::operator*=(double value)
 {
-    x * vector.x;
-    y * vector.y;
-    z * vector.z;
-    return *this;
+    x *= value;
+    y *= value;
+    z *= value;
 }
 
-Vector3D &Vector3D::operator/(const Vector3D &vector) const
+Vector3D &Vector3D::operator/(double value) const
 {
-    Vector3D new_vector(x / vector.x, y / vector.y, z / vector.z);
+    Vector3D new_vector(x / value, y / value, z / value);
     return new_vector;
 }
 
-Vector3D &Vector3D::operator/=(const Vector3D &vector)
+void Vector3D::operator/=(double value)
 {
-    x / vector.x;
-    y / vector.y;
-    z / vector.z;
-    return *this;
+    x /= value;
+    y /= value;
+    z /= value;
 }
- 
 } // namespace math
