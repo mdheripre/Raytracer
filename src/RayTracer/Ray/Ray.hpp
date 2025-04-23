@@ -15,13 +15,12 @@ namespace RayTracer
 class Ray
 {
 public:
-    math::Point3D _origin;
-    math::Vector3D _direction;
+    math::Point3D O;
+    math::Vector3D D;
     Ray();
-    Ray(math::Point3D origin, math::Vector3D direction);
+    Ray(math::Point3D O, math::Vector3D D);
     ~Ray() = default;
-    math::Point3D getOrigin() const { return _origin; }
-    math::Vector3D getDirection() const { return _direction; }
-private:
+    math::Point3D getOrigin() const { return O; }
+    math::Vector3D getDirection() const { return D; }
 };
 } // namespace RayTracer
