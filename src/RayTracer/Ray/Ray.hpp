@@ -7,7 +7,8 @@
 
 #pragma once
 
-#include "../../math/Vector3D/Vector3D.hpp"
+#include "Tools/Math/Vector3D/Vector3D.hpp"
+#include "Tools/Math/Point3D/Point3D.hpp"
 
 namespace RayTracer
 {
@@ -19,6 +20,7 @@ public:
     Ray();
     Ray(math::Point3D O, math::Vector3D D);
     ~Ray() = default;
-private:
+    math::Point3D getOrigin() const { return O; }
+    math::Vector3D getDirection() const { return D; }
 };
 } // namespace RayTracer

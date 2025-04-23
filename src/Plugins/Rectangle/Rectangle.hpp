@@ -7,7 +7,8 @@
 
 #pragma once
 
-#include "../../math/Vector3D/Vector3D.hpp"
+#include "Tools/Math/Vector3D/Vector3D.hpp"
+#include "Tools/Math/Point3D/Point3D.hpp"
 
 namespace RayTracer
 {
