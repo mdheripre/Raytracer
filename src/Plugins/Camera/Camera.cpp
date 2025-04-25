@@ -1,12 +1,12 @@
 #include "Camera.hpp"
 /*
 ** EPITECH PROJECT, 2025
-** raytracer
+** Cam
 ** File description:
 ** main
 */
 
-RayTracer::Camera::Camera(Resolution res,
+Cam::Camera::Camera(Resolution res,
     const math::Point3D &pos,
     const math::Point3D &lookAt,
     const math::Vector3D &up,
@@ -20,7 +20,7 @@ RayTracer::Camera::Camera(Resolution res,
     _up = _right.cross(_forward).normalized();
 }
 
-RayTracer::Ray RayTracer::Camera::generateRay(int x, int y) const
+Utils::Ray Cam::Camera::generateRay(int x, int y) const
 {
     float aspectRatio = static_cast<float>(_resolution.width) / _resolution.height;
     float scale = std::tan((_fov * 0.5f) * (M_PI / 180.0f));
@@ -33,5 +33,5 @@ RayTracer::Ray RayTracer::Camera::generateRay(int x, int y) const
 
     math::Vector3D direction = 
         (_forward + _right * screenX + _up * screenY).normalized();
-    return Ray(_position, direction);
+    return Utils::Ray(_position, direction);
 }

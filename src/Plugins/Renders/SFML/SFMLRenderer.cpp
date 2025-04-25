@@ -7,7 +7,7 @@
 
 #include "SFMLRenderer.hpp"
 
-void Renderer::SFMLRenderer::openWindow(unsigned int width, unsigned int height, const Color &background)
+void Renderer::SFMLRenderer::openWindow(unsigned int width, unsigned int height, const Utils::Color &background)
 {
     sf::VideoMode videoMode(width, height);
     _window.create(videoMode, "Raytracer", sf::Style::Default);
@@ -39,15 +39,16 @@ bool Renderer::SFMLRenderer::pollEvent()
 void Renderer::SFMLRenderer::clean()
 {
     _window.clear(
-        sf::Color({
-            _background.r,
-            _background.g,
-            _background.b,
-            _background.a
-        }));
+        sf::Color(
+            static_cast<sf::Uint8>(_background.r),
+            static_cast<sf::Uint8>(_background.g),
+            static_cast<sf::Uint8>(_background.b),
+            static_cast<sf::Uint8>(_background.a)
+        )
+    );    
 }
 
-void Renderer::SFMLRenderer::drawPixelArray(const std::vector<std::vector<RayTracer::HitRecord>> &hitRecords)
+void Renderer::SFMLRenderer::drawPixelArray(const std::vector<std::vector<Utils::HitRecord>> &hitRecords)
 {
     unsigned int imgWidth = hitRecords[0].size();
     unsigned int imgHeight = hitRecords.size();
@@ -59,9 +60,12 @@ void Renderer::SFMLRenderer::drawPixelArray(const std::vector<std::vector<RayTra
     for (unsigned int y = 0; y < imgHeight; ++y) {
         for (unsigned int x = 0; x < imgWidth; ++x) {
             const auto& c = hitRecords[y][x].getColor();
-            _image.setPixel(x, y, sf::Color({
-                c.r, c.g, c.b, c.a
-            }));
+            _image.setPixel(x, y, sf::Color(
+                static_cast<sf::Uint8>(c.r),
+                static_cast<sf::Uint8>(c.g),
+                static_cast<sf::Uint8>(c.b),
+                static_cast<sf::Uint8>(c.a)
+            ));
         }
     }
     this->drawImage(scale);
@@ -78,7 +82,6 @@ void Renderer::SFMLRenderer::drawImage(sf::Vector2f scale)
     texture.loadFromImage(_image);
 
     sf::Sprite sprite(texture);
-    sf::Vector2u winSize = _window.getSize();
     sprite.setScale(scale.x, scale.y);
 
     const_cast<sf::RenderWindow&>(_window).draw(sprite);

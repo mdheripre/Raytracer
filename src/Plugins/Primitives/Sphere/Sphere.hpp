@@ -9,20 +9,23 @@
 
 #include "Tools/Math/Point3D/Point3D.hpp"
 #include "Tools/Math/Vector3D/Vector3D.hpp"
-#include "RayTracer/Ray/Ray.hpp"
-#include "Interface/IPrimitive.hpp"
+#include "Tools/Ray/Ray.hpp"
 #include "Tools/HitRecord/HitRecord.hpp"
+#include "Plugins/Primitives/APrimitives.hpp"
 
-namespace RayTracer
+namespace Primitive
 {
-    class Sphere : public IPrimitive
+    class Sphere : public APrimitive
     {
         public:
-            Sphere(math::Point3D center, double radius);
+            Sphere(std::shared_ptr<Material::IMaterial> material,
+                math::Point3D center,
+                double radius);
             ~Sphere() = default;
-            bool hit(const Ray &, HitRecord &) const;
+            bool hit(const Utils::Ray &, Utils::HitRecord &) const;
+            void applyTransform(const math::TransformMatrix& transform);
+            
         private:
-            math::Point3D _center;
-            double R;
+            double _radius;
     };
 } // namespace RayTracer

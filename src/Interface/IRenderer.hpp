@@ -9,6 +9,7 @@
 #include "Tools/HitRecord/HitRecord.hpp"
 #include "Tools/Color/Color.hpp"
 #include <vector>
+#include <string>
 
 namespace Renderer
 {
@@ -17,7 +18,7 @@ namespace Renderer
         public:
         virtual ~IRenderer() = default;
         virtual void openWindow(
-            unsigned int width, unsigned int height, const Color &background) = 0;
+            unsigned int width, unsigned int height, const Utils::Color &background) = 0;
         virtual void closeWindow() = 0;
 
         virtual bool isOpen() const = 0;
@@ -25,7 +26,7 @@ namespace Renderer
 
         virtual void clean() = 0;
         virtual void drawPixelArray(
-            const std::vector<std::vector<RayTracer::HitRecord>> &pixelsArray) = 0;
+            const std::vector<std::vector<Utils::HitRecord>> &pixelsArray) = 0;
         virtual void display() = 0;
         virtual void saveImage(std::string path) const = 0;
     };

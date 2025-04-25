@@ -6,8 +6,9 @@
 */
 
 #pragma once
-#include "Plugins/Renders/IRenderer.hpp"
+#include "Interface/IRenderer.hpp"
 #include <SFML/Graphics.hpp>
+#include <string>
 #include <vector>
 
 namespace Renderer
@@ -16,9 +17,9 @@ namespace Renderer
     {
         public:
             ~SFMLRenderer() = default;
-            ~SFMLRenderer() = default;
+            SFMLRenderer() = default;
             void openWindow(
-                unsigned int width, unsigned int height, const Color &background = Color());
+                unsigned int width, unsigned int height, const Utils::Color &background = Utils::Color());
             void closeWindow();
 
             bool isOpen() const;
@@ -26,13 +27,13 @@ namespace Renderer
 
             void clean();
             void drawPixelArray(
-                const std::vector<std::vector<RayTracer::HitRecord>> &pixelsArray);
+                const std::vector<std::vector<Utils::HitRecord>> &pixelsArray);
             void display();
             void saveImage(std::string path) const;
         private:
             void drawImage(sf::Vector2f scale);
             sf::Image _image;
             sf::RenderWindow _window;
-            Color _background;
+            Utils::Color _background;
     };
 } // namespace Renderer
