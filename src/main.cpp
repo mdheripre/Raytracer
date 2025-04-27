@@ -11,6 +11,7 @@
 
 int main(int ac, char **av, char **env)
 {
+    (void)av;
     if (ac != 2) {
         std::cout << "USAGE: ./raytracer <SCENE_FILE>" << std::endl;
         std::cout << "\tSCENE_FILE: scene configuration" << std::endl;
@@ -25,7 +26,7 @@ int main(int ac, char **av, char **env)
     }
 
     try {
-
+        RayTracer::Core core;
     } catch (const std::exception &e) {
         std::cerr << e.what() << std::endl;
         return 84;

@@ -20,7 +20,6 @@ public:
     ~LibLoader() = default;
 
     LibraryObject &getLib(const std::string &path, const Raytracer::Ltype &type);
-    std::vector<std::unique_ptr<LibraryObject>> getLibs() const {return _libs;};
 private:
     std::vector<std::unique_ptr<LibraryObject>> _libs = {};
 };

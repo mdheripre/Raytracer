@@ -16,7 +16,7 @@ LibLoader::LibLoader(const std::string &path)
         for (const auto &entry : std::filesystem::directory_iterator(path)) {
             auto obj = std::make_unique<LibraryObject>(entry.path().string());
             if (obj->isLoaded() == true)
-                _libs.push_back(obj);
+                _libs.push_back(std::move(obj));
         }
 }
 
