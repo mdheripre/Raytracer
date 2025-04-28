@@ -20,7 +20,8 @@ SRC =	main.cpp \
 		src/Tools/Math/Point3D/Point3D.cpp \
 		src/Tools/Math/Vector3D/Vector3D.cpp \
 		src/Tools/Ray/Ray.cpp \
-		src/RayTracer/Parser/Parser.cpp
+		src/RayTracer/Parser/Parser.cpp \
+		src/RayTracer/Builder/sceneBuilder.cpp
 
 NAME = raytracer
 

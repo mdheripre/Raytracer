@@ -7,14 +7,21 @@
 
 #include "Scene.hpp"
 
-namespace RayTracer {
-
+namespace RayTracer
+{
     Scene::Scene(std::vector<std::shared_ptr<Primitive::IPrimitive>> primitives,
                  std::vector<std::shared_ptr<Light::ILight>> lights,
-                 std::unique_ptr<Cam::ICamera> camera)
+                 std::unique_ptr<Cam::ICamera> camera,
+                 const Utils::Color& backgroundColor,
+                 AntialiasingType antialiasingType,
+                 int antialiasingSamples)
         : _primitives(std::move(primitives)),
           _lights(std::move(lights)),
-          _camera(std::move(camera)) {}
+          _camera(std::move(camera)),
+          _backgroundColor(backgroundColor),
+          _antialiasingType(antialiasingType),
+          _antialiasingSamples(antialiasingSamples)
+    {}
     
     bool Scene::trace(Utils::Ray& ray, Utils::HitRecord& record) const {
         Utils::HitRecord tempRecord;
