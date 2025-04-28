@@ -22,11 +22,11 @@ namespace RayTracer
         ~Factory() = default;
 
         void addCreator(const std::string& name,
-                std::function<std::unique_ptr<T>(const ConfigNode&)> creator)
+                std::function<std::unique_ptr<T>(const Utils::ConfigNode&)> creator)
         {
             _registry[name] = std::move(creator);
         }
-        std::unique_ptr<T> create(const ConfigNode& cfg) const
+        std::unique_ptr<T> create(const Utils::ConfigNode& cfg) const
         {
             auto it = _registry.find(cfg.getName());
             if (it != _registry.end())
@@ -38,6 +38,6 @@ namespace RayTracer
 
     private:
         std::unordered_map<std::string,
-            std::function<std::unique_ptr<T>(const ConfigNode&)>> _registry;
+            std::function<std::unique_ptr<T>(const Utils::ConfigNode&)>> _registry;
     };
 }
