@@ -10,7 +10,7 @@
 #include "Tools/Math/Vector3D/Vector3D.hpp"
 #include "Tools/Math/Point3D/Point3D.hpp"
 
-namespace RayTracer
+namespace Utils
 {
 class Ray
 {
