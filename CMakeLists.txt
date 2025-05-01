@@ -57,6 +57,19 @@ add_library(r_p_plane SHARED ${PLANE_SRC})
 set_target_properties(r_p_plane PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
 target_link_libraries(r_p_plane raytracer_common)
 
+# CONE
+file(GLOB_RECURSE CONE_SRC "${PLUGIN_DIR}/Primitives/Cone/*.cpp")
+add_library(r_p_cone SHARED ${CONE_SRC})
+set_target_properties(r_p_cone PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
+target_link_libraries(r_p_cone raytracer_common)
+
+# CYLINDER
+file(GLOB_RECURSE CYLINDER_SRC "${PLUGIN_DIR}/Primitives/Cylinder/*.cpp")
+add_library(r_p_cylinder SHARED ${CYLINDER_SRC})
+set_target_properties(r_p_cylinder PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
+target_link_libraries(r_p_cylinder raytracer_common)
+
+
 # CAMERA
 file(GLOB_RECURSE CAMERA_SRC "${PLUGIN_DIR}/Camera/*.cpp")
 add_library(r_c_camera SHARED ${CAMERA_SRC})

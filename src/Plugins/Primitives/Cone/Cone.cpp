@@ -17,7 +17,7 @@ Cone::Cone(std::shared_ptr<Material::IMaterial> material,
 {}
 
 Cone::Cone(const Utils::ConfigNode& node)
-    : APrimitive(node.getMaterial(), node.parsePoint3D("point"))
+    : APrimitive(node.getMaterial(), node.parsePoint3D("center"))
 {
     _apex = _position;
 
