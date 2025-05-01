@@ -21,18 +21,26 @@ public:
     ~LibraryObject() {if (_handle) dlclose(_handle);};
 
     template<typename T>
-    std::unique_ptr<T> get(std::string &symbol);
+    std::unique_ptr<T> get(const std::string& symbol)
+    {
+        if (!_loaded)
+            return nullptr;
+        void* sym = dlsym(_handle, symbol.c_str());
+        if (!sym)
+            throw std::runtime_error(dlerror());
+        return std::unique_ptr<T>(reinterpret_cast<T*>(sym));
+    }
 
     bool isLoaded() {return _loaded;};
     std::string &path() {return _path;};
     std::string &name() {return _name;};
-    Raytracer::Ltype &type() {return _type;};
+    RayTracer::Ltype &type() {return _type;};
 
 private:
     bool _loaded = false;
     std::string _path = "";
     std::string _name = "";
-    Raytracer::Ltype _type = Raytracer::Ltype::UNKNOWN;
+    RayTracer::Ltype _type = RayTracer::Ltype::UNKNOWN;
     void *_handle = nullptr;
 };
 } // namespace RayTracer

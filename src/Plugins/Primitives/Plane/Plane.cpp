@@ -50,4 +50,23 @@ void Plane::applyTransform(const math::TransformMatrix &transform)
 
 } // namespace Primitive
 
+extern "C" {
 
+    void registerPlugin(RayTracer::Factory<Primitive::IPrimitive>& factory)
+    {
+        factory.addCreator("plane", [](const Utils::ConfigNode& node) {
+            return std::make_unique<Primitive::Plane>(node);
+        });
+    }
+
+    RayTracer::Ltype type()
+    {
+        return RayTracer::Ltype::PRIMITIVE;
+    }
+
+    const char* name()
+    {
+        return "plane";
+    }
+
+}

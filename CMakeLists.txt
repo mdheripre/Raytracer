@@ -29,24 +29,23 @@ set(SHARED_DIR ${SRC_DIR}/Shared)
 set(TOOLS_DIR ${SRC_DIR}/Tools)
 
 # GLOBAL INCLUDE
-file(GLOB_RECURSE CORE_SRC "${SRC_DIR}/Core/*.cpp")
-file(GLOB_RECURSE CORE_SRC "${SRC_DIR}/Core/*.cpp")
 include_directories(${CMAKE_SOURCE_DIR}/src)
 
+# CORE FILES – ajoute tout dans src/** sauf plugins
+file(GLOB_RECURSE CORE_SRC
+    "${SRC_DIR}/*.cpp"
+    "${SRC_DIR}/*.cc"
+    "${SRC_DIR}/*.cxx"
+)
+
+# Supprime les fichiers de Plugins (si tu veux les compiler à part comme avant)
+list(FILTER CORE_SRC EXCLUDE REGEX ".*/Plugins/.*")
+
 ## Main program ##
-add_executable(raytracer ${SRC_DIR}/main.cpp ${CORE_SRC})
+add_executable(raytracer ${CORE_SRC})
+target_link_libraries(raytracer config++)  # Pour libconfig++
 
 ### LIBRARIES ####
-
-# SFML #
-# find_package(SFML 2.6.0 COMPONENTS graphics window system REQUIRED)
-# file(GLOB_RECURSE SFML_SRC "${SOURCE_PLUGINS_DIR}/SFML/*.cpp")
-# include_directories(${PLUGIN_RENDERS_DIR}/SFML)
-# add_library(raytracer_sfml SHARED ${SFML_SRC})
-# target_link_libraries(raytracer_sfml sfml-graphics sfml-window sfml-system)
-# set_target_properties(raytracer_sfml PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
-
-## PRIMITIVES ##
 
 # SPHERE #
 file(GLOB_RECURSE SPHERE_SRC "${PLUGIN_PRIMITIVES_DIR}/Sphere/*.cpp")
@@ -65,8 +64,8 @@ set_target_properties(r_p_plane PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DI
 # TO ADD A LIBRARY (see sphere):
 # add a file(path to the *.cpp)
 # include_directory(path to *.hpp directories)
-# add_librabry(store lib into TOTO_SRC (tmp dir))
-# set_target_propreties(set path where to put the lib and the prefix)
+# add_library(store lib into TOTO_SRC (tmp dir))
+# set_target_properties(set path where to put the lib and the prefix)
 
 ## BUILD
 
@@ -77,14 +76,14 @@ add_custom_target(my_clean
 
 # FCLEAN
 add_custom_target(my_fclean
-    COMMAND rm -f ${PLUGINS_DIR}*.so
+    COMMAND rm -f ${PLUGINS_DIR}/*.so
     COMMAND rm -rf ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/raytracer
     COMMAND rm -rf ${CMAKE_BINARY_DIR}
     COMMENT "Full clean: Removing build directory and libraries...")
 
 # RE
 add_custom_target(my_re
-    COMMAND ${CMAKE_COMMAND} --build build --target fclean
+    COMMAND ${CMAKE_COMMAND} --build build --target my_fclean
     COMMAND cmake -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
     COMMAND cmake --build build
     COMMENT "Recompiling everything...")

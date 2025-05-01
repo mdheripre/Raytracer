@@ -4,13 +4,15 @@
 ** File description:
 ** HitRecord.cpp
 */
-
-namespace Raytracer
+#pragma once
+namespace RayTracer
 {
 enum Ltype {
     UNKNOWN,
     GRAPHIC,
     LIGHT,
-    PRIMITIVE
+    PRIMITIVE,
+    MATERIAL,
+    CAMERA
 };
 } // namespace Raytracer

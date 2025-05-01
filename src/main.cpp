@@ -17,16 +17,8 @@ int main(int ac, char **av, char **env)
         std::cout << "\tSCENE_FILE: scene configuration" << std::endl;
         return 0;
     }
-
-    for (int i = 0; env[i]; i++) {
-        if (!std::string(env[i]).starts_with("DISPLAY")) {
-            std::cerr << "No graphical environnement" << std::endl;
-            return 84;
-        }
-    }
-
     try {
-        RayTracer::Core core;
+        RayTracer::Core core(av[1], env);
     } catch (const std::exception &e) {
         std::cerr << e.what() << std::endl;
         return 84;
