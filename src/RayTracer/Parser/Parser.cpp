@@ -85,6 +85,11 @@ void RayTracer::SceneParser::parseMaterials(const libconfig::Setting& root)
         node.setField("type", mat["type"]);
         if (mat.exists("color"))
             node.setField("color", formatColor(mat["color"]));
+        if (mat.exists("ior")) {
+                float ior;
+                mat.lookupValue("ior", ior);  // plus sûr
+                node.setField("ior", std::to_string(ior));
+            }
         _nodes.push_back(node);
     }
 }
@@ -122,7 +127,7 @@ Utils::ConfigNode RayTracer::SceneParser::parsePrimitive(const libconfig::Settin
 
     for (const auto& [fieldName, handler] : _primitiveFieldHandlers) {
         if (prim.exists(fieldName))
-            handler(node, prim[fieldName]);
+            handler(node, prim[fieldName.c_str()]);
     }
 
     return node;
@@ -134,8 +139,8 @@ Utils::ConfigNode RayTracer::SceneParser::parseLight(const libconfig::Setting& l
     Utils::ConfigNode node(Utils::ConfigNode::ConfigType::LIGHT, type);
 
     for (const auto& [fieldName, handler] : _lightFieldHandlers) {
-        if (light.exists(fieldName))
-            handler(node, light[fieldName]);
+        if (light.exists(fieldName.c_str()))
+            handler(node, light[fieldName.c_str()]);
     }
 
     return node;
