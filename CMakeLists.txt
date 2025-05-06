@@ -1,12 +1,51 @@
+#####################################################################################################
+#                                                                                                   #
+#  ooooooooo.                         ooooooooooooo                                                 #
+#  `888   `Y88.                       8'   888   `8                                                 #
+#   888   .d88'  .oooo.   oooo    ooo      888      oooo d8b  .oooo.    .ooooo.   .ooooo.  oooo d8b #
+#   888ooo88P'  `P  )88b   `88.  .8'       888      `888""8P `P  )88b  d88' `"Y8 d88' `88b `888""8P #
+#   888`88b.     .oP"888    `88..8'        888       888      .oP"888  888       888ooo888  888     #
+#   888  `88b.  d8(  888     `888'         888       888     d8(  888  888   .o8 888    .o  888     #
+#  o888o  o888o `Y888""8o     .8'         o888o     d888b    `Y888""8o `Y8bod8P' `Y8bod8P' d888b    #
+#                         .o..P'                                                                    #
+#                         `Y8P'                                                                     #
+#                                                                                                   #
+#                       Main build configuration for Raytracer and its plugin                       #
+#                                                                                                   #
+#  -> Configure  : cmake -B build -DCMAKE_BUILD_TYPE=Debug                                          #
+#  -> Build      : cmake --build build                                                              #
+#  -> Clean      : cmake --build build --target my_clean                                            #
+#  -> Full clean : cmake --build build --target my_fclean                                           #
+#  -> Rebuild    : cmake --build build --target my_re                                               #
+#                                                                                                   #
+#####################################################################################################
+
+
+
+
+
+
+
+########################################################################################
+##                                                                                    ##
+##     🔧 PROJECT SETUP                                                               ##
+##     Defines project name, C++ standard and compilation flags                       ##
+##                                                                                    ##
+########################################################################################
 cmake_minimum_required(VERSION 3.10)
 project(Raytracer)
 
-# === Compilateur ===
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Werror -fPIC")
 
-# === Répertoires ===
+
+########################################################################################
+##                                                                                    ##
+##     📁 DIRECTORY STRUCTURE                                                         ##
+##     Defines main folders for source, build and plugins                             ##
+##                                                                                    ##
+########################################################################################
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR})
 set(PLUGINS_DIR ${CMAKE_SOURCE_DIR}/plugins)
 
@@ -15,27 +54,47 @@ set(PLUGIN_DIR ${SRC_DIR}/Plugins)
 set(RAYTRACER_DIR ${SRC_DIR}/RayTracer)
 set(TOOLS_DIR ${SRC_DIR}/Tools)
 
-# === Includes ===
+
+########################################################################################
+##                                                                                    ##
+##     📌 INCLUDE DIRECTORIES                                                         ##
+##     Header file include paths for compilation                                      ##
+##                                                                                    ##
+########################################################################################
 include_directories(${SRC_DIR})
 include_directories(${SRC_DIR}/Plugins)
 include_directories(${TOOLS_DIR})
 
-# === Fichiers Core (sans Plugins) ===
+
+########################################################################################
+##                                                                                    ##
+##     📦 CORE SOURCES                                                                ##
+##     Gathers all non-plugin .cpp files                                              ##
+##                                                                                    ##
+########################################################################################
 file(GLOB_RECURSE CORE_SRC "${SRC_DIR}/*.cpp")
 list(FILTER CORE_SRC EXCLUDE REGEX ".*/Plugins/.*")
 
-# === SFMLRenderer inclus dans le binaire principal ===
-file(GLOB_RECURSE SFML_RENDERER_SRC "${PLUGIN_DIR}/Renders/SFML/*.cpp")
-list(APPEND CORE_SRC ${SFML_RENDERER_SRC})
 
-# === Lib statique pour outils communs (config, math, utils...) ===
+########################################################################################
+##                                                                                    ##
+##     📚 COMMON STATIC LIBRARY                                                       ##
+##     Shared tools (math, config, scene, etc.) built as static lib                   ##
+##                                                                                    ##
+########################################################################################
 file(GLOB_RECURSE COMMON_SRC
     "${TOOLS_DIR}/*.cpp"
     "${RAYTRACER_DIR}/Scene/*.cpp"
 )
 add_library(raytracer_common STATIC ${COMMON_SRC})
 
-# === Executable principal ===
+
+########################################################################################
+##                                                                                    ##
+##     🚀 MAIN EXECUTABLE                                                             ##
+##     Builds the final 'raytracer' binary                                            ##
+##                                                                                    ##
+########################################################################################
 add_executable(raytracer ${CORE_SRC})
 target_link_libraries(raytracer
     raytracer_common
@@ -45,61 +104,59 @@ target_link_libraries(raytracer
     sfml-system
 )
 
-# === Plugins dynamiques (sphere, plane, etc.) ===
-# PRIMITIVES
-file(GLOB_RECURSE SPHERE_SRC "${PLUGIN_DIR}/Primitives/Sphere/*.cpp")
-add_library(r_p_sphere SHARED ${SPHERE_SRC})
-set_target_properties(r_p_sphere PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
-target_link_libraries(r_p_sphere raytracer_common)
 
-file(GLOB_RECURSE PLANE_SRC "${PLUGIN_DIR}/Primitives/Plane/*.cpp")
-add_library(r_p_plane SHARED ${PLANE_SRC})
-set_target_properties(r_p_plane PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
-target_link_libraries(r_p_plane raytracer_common)
-
-# CONE
-file(GLOB_RECURSE CONE_SRC "${PLUGIN_DIR}/Primitives/Cone/*.cpp")
-add_library(r_p_cone SHARED ${CONE_SRC})
-set_target_properties(r_p_cone PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
-target_link_libraries(r_p_cone raytracer_common)
-
-# CYLINDER
-file(GLOB_RECURSE CYLINDER_SRC "${PLUGIN_DIR}/Primitives/Cylinder/*.cpp")
-add_library(r_p_cylinder SHARED ${CYLINDER_SRC})
-set_target_properties(r_p_cylinder PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
-target_link_libraries(r_p_cylinder raytracer_common)
+########################################################################################
+##                                                                                    ##
+##     🧩 PLUGIN MANAGEMENT FUNCTION                                                  ##
+##     Reusable function to add any plugin easily                                     ##
+##                                                                                    ##
+########################################################################################
+function(add_raytracer_plugin target subdir)
+    file(GLOB_RECURSE SRC "${PLUGIN_DIR}/${subdir}/*.cpp")
+    add_library(${target} SHARED ${SRC})
+    set_target_properties(${target} PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
+    target_link_libraries(${target} raytracer_common)
+endfunction()
 
 
-# CAMERA
-file(GLOB_RECURSE CAMERA_SRC "${PLUGIN_DIR}/Camera/*.cpp")
-add_library(r_c_camera SHARED ${CAMERA_SRC})
-set_target_properties(r_c_camera PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
-target_link_libraries(r_c_camera raytracer_common)
+########################################################################################
+##                                                                                    ##
+##     🧩 PLUGINS : DYNAMIC MODULES                                                   ##
+##     All shared object (.so) plugins dynamically loaded by the raytracer engine     ##
+##                                                                                    ##
+########################################################################################
 
-# MATERIALS
-file(GLOB_RECURSE FLATCOLOR_SRC "${PLUGIN_DIR}/Material/FlatColor/*.cpp")
-add_library(r_m_flatcolor SHARED ${FLATCOLOR_SRC})
-set_target_properties(r_m_flatcolor PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
-target_link_libraries(r_m_flatcolor raytracer_common)
+# ╭────────────── 🔷 PRIMITIVES ──────────────╮
+add_raytracer_plugin(r_p_sphere       "Primitives/Sphere")
+add_raytracer_plugin(r_p_plane        "Primitives/Plane")
+add_raytracer_plugin(r_p_cone         "Primitives/Cone")
+add_raytracer_plugin(r_p_cylinder     "Primitives/Cylinder")
+# ╰───────────────────────────────────────────╯
 
-file(GLOB_RECURSE GLASS_SRC "${PLUGIN_DIR}/Material/Glass/*.cpp")
-add_library(r_m_glass SHARED ${GLASS_SRC})
-set_target_properties(r_m_glass PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
-target_link_libraries(r_m_glass raytracer_common)
+# ╭──────────────── 🎥 CAMERA ────────────────╮
+add_raytracer_plugin(r_c_camera       "Camera")
+# ╰───────────────────────────────────────────╯
 
+# ╭─────────────── 🎨 MATERIALS ──────────────╮
+add_raytracer_plugin(r_m_flatcolor    "Material/FlatColor")
+add_raytracer_plugin(r_m_glass        "Material/Glass")
+# ╰───────────────────────────────────────────╯
 
-# LIGHTS
-file(GLOB_RECURSE AMBIENT_SRC "${PLUGIN_DIR}/Light/AmbientLight/*.cpp")
-add_library(r_l_ambient SHARED ${AMBIENT_SRC})
-set_target_properties(r_l_ambient PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
-target_link_libraries(r_l_ambient raytracer_common)
+# ╭──────────────── 💡 LIGHTS ───────────────╮
+add_raytracer_plugin(r_l_ambient      "Light/AmbientLight")
+add_raytracer_plugin(r_l_directional  "Light/DirectionnalLight")
+# ╰──────────────────────────────────────────╯
 
-file(GLOB_RECURSE DIRECTIONAL_SRC "${PLUGIN_DIR}/Light/DirectionnalLight/*.cpp")
-add_library(r_l_directional SHARED ${DIRECTIONAL_SRC})
-set_target_properties(r_l_directional PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${PLUGINS_DIR} PREFIX "")
-target_link_libraries(r_l_directional raytracer_common)
+# ╭────────────── 🖼️ RENDERER ───────────────╮
+add_raytracer_plugin(r_r_sfml         "Renders/SFML")
+# ╰──────────────────────────────────────────╯
 
-# === CLEAN targets ===
+########################################################################################
+##                                                                                    ##
+##     🛠️  CUSTOM BUILD COMMANDS                                                      ##
+##     Manual tools: clean, fclean, rebuild                                           ##
+##                                                                                    ##
+########################################################################################
 add_custom_target(my_clean
     COMMAND find ${CMAKE_BINARY_DIR} -type f -name "*.o" -exec rm -f {} \;
     COMMENT "Cleaning object files (.o)..."
