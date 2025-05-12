@@ -135,6 +135,7 @@ add_raytracer_plugin(r_p_triangles    "Primitives/Triangles")
 add_raytracer_plugin(r_p_Cube         "Primitives/Cube")
 add_raytracer_plugin(r_p_LimitedCone  "Primitives/LimitedCone")
 add_raytracer_plugin(r_p_LimitedCylinder  "Primitives/LimitedCylinder")
+add_raytracer_plugin(r_p_Torus "Primitives/Torus")
 # ╰───────────────────────────────────────────╯
 
 # ╭──────────────── 🎥 CAMERA ────────────────╮

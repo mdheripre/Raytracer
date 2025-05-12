@@ -89,6 +89,14 @@ namespace RayTracer {
                 float maxY = static_cast<float>((double)setting);
                 node.setField("maxY", std::to_string(maxY));
             }},
+            {"major_radius", [](Utils::ConfigNode& node, const libconfig::Setting& setting) {
+                float R = static_cast<float>((double)setting);
+                node.setField("major_radius", std::to_string(R));
+            }},
+            {"minor_radius", [](Utils::ConfigNode& node, const libconfig::Setting& setting) {
+                float r = static_cast<float>((double)setting);
+                node.setField("minor_radius", std::to_string(r));
+            }},
         };
 
 
@@ -117,6 +125,7 @@ namespace RayTracer {
                 float ior = static_cast<float>(setting);
                 node.setField("ior", std::to_string(ior));
             }}
+
         };
 
         const std::unordered_map<std::string, FieldHandler> _lightFieldHandlers = {
