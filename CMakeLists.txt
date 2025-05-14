@@ -127,11 +127,15 @@ endfunction()
 ########################################################################################
 
 # ╭────────────── 🔷 PRIMITIVES ──────────────╮
-add_raytracer_plugin(r_p_sphere       "Primitives/Sphere")
-add_raytracer_plugin(r_p_plane        "Primitives/Plane")
-add_raytracer_plugin(r_p_cone         "Primitives/Cone")
-add_raytracer_plugin(r_p_cylinder     "Primitives/Cylinder")
-add_raytracer_plugin(r_p_triangles     "Primitives/Triangles")
+add_raytracer_plugin(r_p_sphere           "Primitives/Sphere")
+add_raytracer_plugin(r_p_plane            "Primitives/Plane")
+add_raytracer_plugin(r_p_cone             "Primitives/Cone")
+add_raytracer_plugin(r_p_cylinder         "Primitives/Cylinder")
+add_raytracer_plugin(r_p_triangles        "Primitives/Triangles")
+add_raytracer_plugin(r_p_Cube             "Primitives/Cube")
+add_raytracer_plugin(r_p_LimitedCone      "Primitives/LimitedCone")
+add_raytracer_plugin(r_p_LimitedCylinder  "Primitives/LimitedCylinder")
+add_raytracer_plugin(r_p_Torus            "Primitives/Torus")
 # ╰───────────────────────────────────────────╯
 
 # ╭──────────────── 🎥 CAMERA ────────────────╮
@@ -149,6 +153,7 @@ add_raytracer_plugin(r_m_mirror       "Material/Mirror")
 # ╭──────────────── 💡 LIGHTS ───────────────╮
 add_raytracer_plugin(r_l_ambient      "Light/AmbientLight")
 add_raytracer_plugin(r_l_directional  "Light/DirectionnalLight")
+add_raytracer_plugin(r_l_pointLight   "Light/PointLight")
 # ╰──────────────────────────────────────────╯
 
 # ╭────────────── 🖼️ RENDERER ───────────────╮
