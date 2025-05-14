@@ -19,6 +19,6 @@ namespace Primitive
         virtual ~IPrimitive() = default;
         virtual bool hit(const Utils::Ray& ray,  Utils::HitRecord& record) const = 0;
         virtual void applyTransform(const math::TransformMatrix &transform) = 0;
-        virtual Utils::AABB &getBoundingBox() const = 0;
+        virtual const Utils::AABB &getBoundingBox() const = 0;
     };
 } // namespace Raytracer

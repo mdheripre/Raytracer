@@ -31,7 +31,7 @@ namespace Primitive
                 Utils::HitRecord &record,
                 double t,
                 const Utils::Ray &ray) const;
-            Utils::AABB &getBoundingBox() const;
+            const Utils::AABB &getBoundingBox() const {return _box;};
         private:
             double _radius;
             Utils::AABB _box;
