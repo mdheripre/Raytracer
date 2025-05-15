@@ -19,13 +19,12 @@ public:
 
     bool hit(const Utils::Ray& ray, Utils::HitRecord& record) const override;
 
-    const Utils::AABB &getBoundingBox() const {return _box;};
+    const Utils::AABB getBoundingBox() const {return calculateBox();};
 private:
     double _majorRadius;
     double _minorRadius;
     std::vector<double> solveQuartic(double A, double B, double C, double D, double E) const;
     std::vector<double> intersectTorusBody(const Utils::Ray& localRay) const;
-    Utils::AABB _box;
 
     Utils::AABB calculateBox() const
     {

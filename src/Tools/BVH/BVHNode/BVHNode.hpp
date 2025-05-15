@@ -26,11 +26,11 @@ public:
 
     static std::shared_ptr<BVHNode> buildBVH(std::vector<std::shared_ptr<Primitive::IPrimitive>> &primitives, int start, int end);
 
-    bool hit(const Ray &ray, HitRecord &record, const double tMin, double tMax) const;
+    bool hit(const Ray &ray, HitRecord &record, double tMax) const;
 
     const AABB &box() const {return _box;};
-    const BVHNode &left() const {return *_left;};
-    const BVHNode &right() const {return *_right;};
+    const std::shared_ptr<BVHNode> &left() const {return _left;};
+    const std::shared_ptr<BVHNode> &right() const {return _right;};
     const std::shared_ptr<Primitive::IPrimitive> &primitive() const {return _primitive;};
 private:
     AABB _box;

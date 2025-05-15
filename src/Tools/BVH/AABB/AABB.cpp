@@ -9,13 +9,14 @@
 
 namespace Utils
 {
-bool AABB::intersect(const Ray &ray, double tMin, double tMax) const
+bool AABB::intersect(const Ray &ray, double tMax) const
 {
+    double eps = 1e-8;
     for (int i = 0; i < 3; i++) {
         double origin = ray.O[i];
         double direction = ray.D[i];
 
-        if (direction == 0.0) {
+        if (std::abs(direction) < eps) {
             if (origin < _min[i] || origin > _max[i])
                 return false;
         } else {
@@ -25,13 +26,12 @@ bool AABB::intersect(const Ray &ray, double tMin, double tMax) const
 
             if (invD < 0.0) std::swap(t0, t1);
 
-            tMin = (t0 > tMin) ? t0 : tMin;
-            tMax = (t1 < tMax) ? t1 : tMax;
-
-            if (tMax < tMin)
+            tMax = std::min(t1, tMax);
+            if (tMax < eps)
                 return false;
         }
     }
+
     return true;
 }
 

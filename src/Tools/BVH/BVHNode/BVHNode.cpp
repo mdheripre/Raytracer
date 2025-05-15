@@ -29,7 +29,6 @@ std::shared_ptr<BVHNode> BVHNode::buildBVH(std::vector<std::shared_ptr<Primitive
     auto left = buildBVH(primitives, start, mid);
     auto right = buildBVH(primitives, mid, end);
 
-    if (!left && !right) return nullptr;
     if (!left) return right;
     if (!right) return left;
 
@@ -37,41 +36,42 @@ std::shared_ptr<BVHNode> BVHNode::buildBVH(std::vector<std::shared_ptr<Primitive
     return std::make_shared<BVHNode>(box, nullptr, left, right);
 }
 
-bool BVHNode::hit(const Ray &ray, HitRecord &record, const double tMin, double tMax) const
+bool Utils::BVHNode::hit(const Ray &ray, HitRecord &record, double tMax) const
 {
-    if (!_box.intersect(ray, tMin, tMax)) {
+    if (!_box.intersect(ray, tMax))
         return false;
-    }
-    bool hitAnything = false;
 
-    if (_primitive) {
-        HitRecord tempRecord;
-        if (_primitive->hit(ray, tempRecord)) {
-            double t = tempRecord.getDistance();
-            if (t >= tMin && t < tMax) {
-                record = tempRecord;
-                hitAnything = true;
-            }
+    if (_primitive != nullptr) {
+        return _primitive->hit(ray, record);
     }
-    } else {
-        float closest = tMax;
-        if (_left) {
-            HitRecord leftRecord;
-            if (_left->hit(ray, leftRecord, tMin, closest)) {
-                record = leftRecord;
-                closest = record.getDistance();
-                hitAnything = true;
-            }
-        }
-        if (_right) {
-            HitRecord rightRecord;
-            if (_right->hit(ray, rightRecord, tMin, closest)) {
-                record = rightRecord;
-                closest = record.getDistance();
-                hitAnything = true;
-            }
-        }
+    if (!_left && !_right)
+        return false;
+
+    bool hitLeft = false;
+    bool hitRight = false;
+    HitRecord leftRecord, rightRecord;
+    double closestSoFar = tMax;
+
+    if (_left) {
+        hitLeft = _left->hit(ray, leftRecord, closestSoFar);
+        if (hitLeft)
+            closestSoFar = leftRecord.getDistance();
     }
-    return hitAnything;
+
+    if (_right) {
+        hitRight = _right->hit(ray, rightRecord, closestSoFar);
+        if (hitRight)
+            closestSoFar = rightRecord.getDistance();
+    }
+
+    if (hitLeft && (!hitRight || leftRecord.getDistance() < rightRecord.getDistance())) {
+        record = leftRecord;
+        return true;
+    } else if (hitRight) {
+        record = rightRecord;
+        return true;
+    }
+
+    return false;
 }
 } // namespace Utils

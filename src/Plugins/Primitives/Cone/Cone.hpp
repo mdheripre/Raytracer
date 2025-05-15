@@ -36,12 +36,11 @@ namespace Primitive {
                 Utils::HitRecord &record,
                 const math::Point3D &localHit) const;
 
-        const Utils::AABB &getBoundingBox() const {return _box;};
+        const Utils::AABB getBoundingBox() const {return calculateBox();};
     private:
         math::Point3D _apex;
         double _height;
         double _radius;
-        Utils::AABB _box;
 
         Utils::AABB calculateBox() const
         {

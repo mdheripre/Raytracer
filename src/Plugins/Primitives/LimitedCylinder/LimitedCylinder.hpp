@@ -25,13 +25,12 @@ public:
 
     bool hit(const Utils::Ray& ray, Utils::HitRecord& record) const override;
 
-    const Utils::AABB &getBoundingBox() const {return _box;};
+    const Utils::AABB getBoundingBox() const {return calculateBox();};
 private:
     double _radius;
     double _height;
     double _minY;
     double _maxY;
-    Utils::AABB _box;
 
     Utils::AABB calculateBox() const
     {

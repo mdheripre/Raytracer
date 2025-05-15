@@ -33,11 +33,10 @@ namespace Primitive {
             Utils::HitRecord& record,
             double t) const;
 
-        const Utils::AABB &getBoundingBox() const {return _box;};
+        const Utils::AABB getBoundingBox() const {return calculateBox();};
     private:
         math::Point3D _base;
         double _radius;
-        Utils::AABB _box;
 
         Utils::AABB calculateBox() const
         {
