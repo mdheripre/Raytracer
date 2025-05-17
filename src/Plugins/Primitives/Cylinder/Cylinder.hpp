@@ -40,10 +40,11 @@ namespace Primitive {
 
         Utils::AABB calculateBox() const
         {
-            math::Vector3D baseVec = math::Vector3D(_base.x, _base.y, _base.z);
-            double height = 2 * _radius;
-            math::Vector3D min = baseVec - math::Vector3D(_radius, 0, _radius);
-            math::Vector3D max = baseVec + math::Vector3D(_radius, height, _radius);
+            constexpr double yMin = -1e6;
+            constexpr double yMax =  1e6;
+
+            math::Vector3D min(_base.x - _radius, yMin, _base.z - _radius);
+            math::Vector3D max(_base.x + _radius, yMax, _base.z + _radius);
 
             return Utils::AABB(min, max);
         }

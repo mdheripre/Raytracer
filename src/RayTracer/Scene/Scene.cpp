@@ -29,24 +29,25 @@ bool Scene::trace(const Utils::Ray& ray, Utils::HitRecord& record) const
     bool hitAnything = false;
     double closest = std::numeric_limits<double>::infinity();
 
-    if (_primitives.size() > 30 && _BVHRoot) {
+    if (_BVHRoot) {
         if (_BVHRoot->hit(ray, tempRecord, closest)) {
             record = tempRecord;
             hitAnything = true;
         }
-    } else {
-        double epsilon = 1e-8;
-        for (const auto& primitive : _primitives) {
-            if (primitive->hit(ray, tempRecord)) {
-                double t = tempRecord.getDistance();
-                if (t < epsilon || t >= closest)
-                    continue;
-                closest = t;
-                record = tempRecord;
-                hitAnything = true;
-            }
-        }
     }
+    // } else {
+    //     double epsilon = 1e-8;
+    //     for (const auto& primitive : _primitives) {
+    //         if (primitive->hit(ray, tempRecord)) {
+    //             double t = tempRecord.getDistance();
+    //             if (t < epsilon || t >= closest)
+    //                 continue;
+    //             closest = t;
+    //             record = tempRecord;
+    //             hitAnything = true;
+    //         }
+    //     }
+    // }
     return hitAnything;
 }
 

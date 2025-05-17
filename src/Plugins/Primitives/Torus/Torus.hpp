@@ -28,17 +28,17 @@ private:
 
     Utils::AABB calculateBox() const
     {
-        double minX = -_majorRadius - _minorRadius;
-        double maxX = _majorRadius + _minorRadius;
-        double minY = -_minorRadius;
-        double maxY = _minorRadius;
-        double minZ = -_majorRadius - _minorRadius;
-        double maxZ = _majorRadius + _minorRadius;
+        double minX = _position.x - (_majorRadius + _minorRadius);
+        double maxX = _position.x + (_majorRadius + _minorRadius);
+        double minY = _position.y - _minorRadius;
+        double maxY = _position.y + _minorRadius;
+        double minZ = _position.z - (_majorRadius + _minorRadius);
+        double maxZ = _position.z + (_majorRadius + _minorRadius);
 
-        math::Vector3D min(minX, minY, minZ);
-        math::Vector3D max(maxX, maxY, maxZ);
+    math::Vector3D min(minX, minY, minZ);
+    math::Vector3D max(maxX, maxY, maxZ);
 
-        return Utils::AABB(min, max);
+    return Utils::AABB(min, max);
     }
 };
 
